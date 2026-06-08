@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoSuggest — YouTube sem distrações</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 20px 0; border-bottom: 1px solid #222; }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; color: #ff3b30; }
+        .logo span { color: #fff; }
+        .nav-links a { color: #aaa; text-decoration: none; margin-left: 28px; font-size: 14px; }
+        .nav-links a:hover { color: #fff; }
+        .hero { padding: 100px 0 80px; text-align: center; }
+        .badge { display: inline-block; background: #1a1a1a; border: 1px solid #333; padding: 6px 16px; border-radius: 20px; font-size: 13px; color: #ff3b30; margin-bottom: 24px; }
+        .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { color: #ff3b30; }
+        .hero p { font-size: 20px; color: #999; max-width: 560px; margin: 0 auto 36px; }
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: #ff3b30; color: #fff; }
+        .btn-primary:hover { background: #e0352b; transform: translateY(-1px); }
+        .btn-secondary { background: #1a1a1a; color: #fff; border: 1px solid #333; }
+        .btn-secondary:hover { border-color: #555; }
+        .stats { display: flex; justify-content: center; gap: 60px; padding: 40px 0; border-top: 1px solid #222; margin-top: 60px; }
+        .stat h3 { font-size: 32px; font-weight: 700; color: #ff3b30; }
+        .stat p { font-size: 14px; color: #777; }
+        .problem { padding: 80px 0; background: #0d0d0d; }
+        .problem h2 { font-size: 36px; text-align: center; margin-bottom: 48px; }
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+        .problem-card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 32px; }
+        .problem-card h3 { font-size: 18px; margin-bottom: 12px; color: #ff3b30; }
+        .problem-card p { color: #aaa; font-size: 15px; }
+        .features { padding: 80px 0; }
+        .features h2 { font-size: 36px; text-align: center; margin-bottom: 48px; }
+        .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+        .feature-row.reverse { direction: rtl; }
+        .feature-row.reverse > * { direction: ltr; }
+        .feature-text h3 { font-size: 28px; margin-bottom: 16px; }
+        .feature-text ul { list-style: none; }
+        .feature-text li { padding: 8px 0; color: #bbb; }
+        .feature-text li::before { content: "✓"; color: #ff3b30; margin-right: 10px; font-weight: bold; }
+        .feature-img { background: #141414; border: 1px solid #222; border-radius: 12px; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+        .pricing { padding: 80px 0; background: #0d0d0d; }
+        .pricing h2 { font-size: 36px; text-align: center; margin-bottom: 48px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .pricing-card { background: #141414; border: 1px solid #222; border-radius: 16px; padding: 40px 32px; text-align: center; }
+        .pricing-card.popular { border-color: #ff3b30; position: relative; }
+        .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #ff3b30; padding: 4px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+        .pricing-card h3 { font-size: 20px; margin-bottom: 8px; }
+        .pricing-card .price { font-size: 42px; font-weight: 800; margin: 16px 0; }
+        .pricing-card .price span { font-size: 16px; color: #777; font-weight: 400; }
+        .pricing-card ul { list-style: none; text-align: left; margin: 24px 0; }
+        .pricing-card li { padding: 8px 0; color: #bbb; font-size: 14px; }
+        .pricing-card li::before { content: "✓"; color: #ff3b30; margin-right: 8px; }
+        .pricing-card .btn { width: 100%; margin-top: 16px; }
+        .waitlist { padding: 80px 0; text-align: center; }
+        .waitlist h2 { font-size: 36px; margin-bottom: 16px; }
+        .waitlist p { color: #999; margin-bottom: 32px; }
+        .waitlist-form { display: flex; gap: 12px; justify-content: center; max-width: 480px; margin: 0 auto; }
+        .waitlist-form input { flex: 1; padding: 14px 18px; background: #141414; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 15px; }
+        .waitlist-form input:focus { outline: none; border-color: #ff3b30; }
+        footer { padding: 40px 0; border-top: 1px solid #222; text-align: center; color: #555; font-size: 14px; }
+        .social-proof { padding: 40px 0; text-align: center; border-top: 1px solid #222; }
+        .social-proof p { color: #777; font-size: 14px; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .feature-row { grid-template-columns: 1fr; }
+            .stats { gap: 24px; }
+            .waitlist-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">No<span>Suggest</span></div>
+            <nav class="nav-links">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#precos">Preços</a>
+                <a href="#lista-espera">Lista de espera</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">🚀 Lançamento Hacker News — #1 Produto do Dia</div>
+            <h1>YouTube sem <span>distrações</span></h1>
+            <p>Elimina recomendações, sidebar, shorts e comentários. Foca-te no que importa.</p>
+            <div class="cta-group">
+                <a href="#lista-espera" class="btn btn-primary">Juntar-me à lista PRO — €4.99/mês</a>
+                <a href="https://chromewebstore.google.com" target="_blank" class="btn btn-secondary">Instalar grátis no Chrome</a>
+            </div>
+            <div class="stats">
+                <div class="stat"><h3>2,400+</h3><p>Instalações</p></div>
+                <div class="stat"><h3>4.8★</h3><p>Rating Chrome Store</p></div>
+                <div class="stat"><h3>38min</h3><p>Tempo poupado/dia</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2>O algoritmo vence todos os dias</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>😰 A espiral de distração</h3>
+                    <p>Abres YouTube para ver um tutorial. 45 minutos depois estás a ver compilações de falhas. O algoritmo ganhou outra vez.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>⏰ Produtividade destruída</h3>
+                    <p>O utilizador médio gasta 38 minutos por dia em conteúdo recomendado que nunca procurou. São 230 horas por ano.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>😤 Controlo zero</h3>
+                    <p>Não podes desligar recomendações nativamente. O YouTube é desenhado para manter-te o máximo tempo possível.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="como-funciona">
+        <div class="container">
+            <h2>Como funciona</h2>
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h3>Modo Foco Total</h3>
+                    <ul>
+                        <li>Remove feed de recomendações na homepage</li>
+                        <li>Esconde sidebar de vídeos sugeridos</li>
+                        <li>Elimina Shorts e end-screens</li>
+                        <li>Filtra comentários (opcional)</li>
+                        <li>Mantém pesquisa e subscrições intactas</li>
+                    </ul>
+                </div>
+                <div class="feature-img">🎯</div>
+            </div>
+            <div class="feature-row reverse">
+                <div class="feature-text">
+                    <h3>Modo Aprendizagem</h3>
+                    <ul>
+                        <li>Timer Pomodoro integrado</li>
+                        <li>Estatísticas de tempo poupado</li>
+                        <li>Metas diárias de foco</li>
+                        <li>Sinopse AI de vídeos longos</li>
+                        <li>Relatório semanal de produtividade</li>
+                    </ul>
+                </div>
+                <div class="feature-img">📊</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="precos">
+        <div class="container">
+            <h2>Escolhe o teu plano</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">€0 <span>/mês</span></div>
+                    <ul>
+                        <li>Remove recomendações</li>
+                        <li>Esconde sidebar</li>
+                        <li>Modo Foco Básico</li>
+                        <li>Atualizações automáticas</li>
+                    </ul>
+                    <a href="https://chromewebstore.google.com" target="_blank" class="btn btn-secondary">Instalar agora</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MAIS POPULAR</div>
+                    <h3>PRO</h3>
+                    <div class="price">€4.99 <span>/mês</span></div>
+                    <ul>
+                        <li>Tudo do plano Free</li>
+                        <li>Timer Pomodoro integrado</li>
+                        <li>Estatísticas de uso avançadas</li>
+                        <li>Modos personalizáveis</li>
+                        <li>Sinopse AI de vídeos</li>
+                        <li>Suporte prioritário</li>
+                    </ul>
+                    <a href="#lista-espera" class="btn btn-primary">Juntar-me à lista</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Team</h3>
+                    <div class="price">€12.99 <span>/mês</span></div>
+                    <ul>
+                        <li>Tudo do plano PRO</li>
+                        <li>Dashboard de equipa</li>
+                        <li>Relatórios de produtividade</li>
+                        <li>SSO e gestão de utilizadores</li>
+                        <li>API para integrações</li>
+                        <li>SLA garantido</li>
+                    </ul>
+                    <a href="mailto:team@nosuggest.io" class="btn btn-secondary">Contactar vendas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="waitlist" id="lista-espera">
+        <div class="container">
+            <h2>Lista de espera PRO</h2>
+            <p>Estamos a preparar o lançamento PRO. Junta-te à lista e recebe 50% de desconto vitalício.</p>
+            <form class="waitlist-form" action="https://formspree.io/f/xnqevwpy" method="POST">
+                <input type="email" name="email" placeholder="o teu@email.com" required>
+                <button type="submit" class="btn btn-primary">Reservar lugar</button>
+            </form>
+            <p style="margin-top:16px;font-size:13px;color:#555;">847 pessoas na lista. Lançamento em breve.</p>
+        </div>
+    </section>
+
+    <div class="social-proof">
+        <div class="container">
+            <p>"Salvou-me horas todos os dias. Finalmente consigo usar YouTube para trabalhar." — @dev_pt no Twitter</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>NoSuggest © 2025 — Feito com foco.</p>
+        </div>
+    </footer>
+</body>
+</html>
